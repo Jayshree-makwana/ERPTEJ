@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Advanced ERP System</title>
+</head>
+<body>
+
+    <nav class="navbar">
+        <button class="nav-btn active" onclick="showPage('inward-page')">Inward (GRN)</button>
+        <button class="nav-btn" onclick="showPage('outward-page')">Outward Form</button>
+        <button class="nav-btn" onclick="showPage('inventory-page')">Inventory View</button>
+    </nav>
+
+    <div class="container">
+        <section id="inward-page" class="erp-section">
+            <h2>Goods Received Note (GRN)</h2>
+            <form id="inwardForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Slip No:</label>
+                        <input type="text" id="slipNo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Slip Date:</label>
+                        <input type="date" id="slipDate" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Item Name (Type to search):</label>
+                    <input list="itemsList" id="inwardItem" placeholder="Search Item..." required>
+                    <datalist id="itemsList"></datalist>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Lot Number:</label>
+                        <input type="text" id="lotNo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>UOM:</label>
+                        <input list="uomList" id="inwardUom" required>
+                        <datalist id="uomList"></datalist>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Quantity:</label>
+                        <input type="number" id="inwardQty" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Unit Price:</label>
+                        <input type="number" id="unitPrice" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Supplier (Type to search):</label>
+                    <input list="supplierList" id="supplier" required>
+                    <datalist id="supplierList"></datalist>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Expiry Date:</label>
+                        <input type="date" id="expiryDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Received By:</label>
+                        <input list="userList" id="receivedBy" required>
+                        <datalist id="userList"></datalist>
+                    </div>
+                </div>
+
+                <button type="submit" id="inwardSubmitBtn">
+                    <span id="inwardBtnText">Submit Inward</span>
+                    <div id="inwardLoader" class="spinner" style="display:none;"></div>
+                </button>
+            </form>
+        </section>
+
+        <section id="outward-page" class="erp-section" style="display:none;">
+            <h2>Outward Entry</h2>
+            <form id="outwardForm">
+                <label>Select Item:</label>
+                <input list="itemsList" id="outwardItem" placeholder="Search Item..." required>
+                <label>Quantity:</label>
+                <input type="number" id="outwardQty" required>
+                <button type="submit" style="background-color: #dc3545;">Submit Outward</button>
+            </form>
+        </section>
+
+        <section id="inventory-page" class="erp-section" style="display:none;">
+            <h2>Current Inventory</h2>
+            <div id="inventoryList">Loading data...</div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
